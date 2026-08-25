@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>블로그 운영 대시보드</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🏠 블로그 운영 대시보드</h1>
+    <p class="sub">네이버 블로그 콘텐츠 운영 현황을 한눈에 확인하세요.</p>
+    <nav class="topnav">
+      <a href="/" class="active">홈</a>
+      <a href="/drafts">초안 관리</a>
+      <a href="#" class="disabled" title="준비중">키워드 뱅크</a>
+      <a href="#" class="disabled" title="준비중">발행 캘린더</a>
+      <a href="#" id="logoutLink">로그아웃</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">이번 달 발행</div>
+        <div class="summary-value" id="sumThisMonth">-</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">검수 대기</div>
+        <div class="summary-value" id="sumPending">-</div>
+      </div>
+      <div class="summary-card" id="sumTodayCard">
+        <div class="summary-label">오늘 발행</div>
+        <div class="summary-value" id="sumToday">-</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">전체 생성 초안</div>
+        <div class="summary-value" id="sumTotal">-</div>
+      </div>
+    </section>
+
+    <section id="warningBanner" class="warning-banner hidden">
+      ⚠️ 오늘 발행 개수가 3개를 넘었어요. 네이버 어뷰징 탐지를 피하려면 하루 1~3개가 안전합니다.
+    </section>
+
+    <section class="card">
+      <h2>최근 활동</h2>
+      <div id="recentList"><p class="empty">불러오는 중...</p></div>
+      <a href="/drafts" class="link-btn">초안 관리로 이동 →</a>
+    </section>
+
+    <section class="card">
+      <h2>준비 중인 기능</h2>
+      <ul class="roadmap-list">
+        <li>📋 키워드 뱅크 — 키워드/주제를 칸반보드로 관리</li>
+        <li>📅 발행 캘린더 — 발행 예정일 스케줄링</li>
+        <li>📊 성과 기록 — 발행 후 조회수·체류시간 수동 기록</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>로그인 - 네이버 블로그 초안 생성기</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔒 로그인</h1>
+    <p class="sub">비밀번호를 입력하세요.</p>
+  </header>
+  <main>
+    <section class="card" style="max-width:360px; margin:0 auto;">
+      <input type="password" id="pwInput" placeholder="비밀번호" />
+      <button id="loginBtn" style="width:100%;">로그인</button>
+      <p id="loginError" class="hint" style="color:#e05555;"></p>
+    </section>
+  </main>
+  <script>
+    const btn = document.getElementById("loginBtn");
+    const pwInput = document.getElementById("pwInput");
+    const errorEl = document.getElementById("loginError");
+
+    async function tryLogin() {
+      const password = pwInput.value;
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (res.ok) {
+        window.location.href = "/";
+      } else {
+        const data = await res.json().catch(() => ({}));
+        errorEl.textContent = data.error || "로그인 실패";
+      }
+    }
+    btn.addEventListener("click", tryLogin);
+    pwInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryLogin();
+    });
+  </script>
+</body>
+</html>
