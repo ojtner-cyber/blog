@@ -7,57 +7,100 @@
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header>
-    <h1>🏠 블로그 운영 대시보드</h1>
-    <p class="sub">네이버 블로그 콘텐츠 운영 현황을 한눈에 확인하세요.</p>
-    <nav class="topnav">
-      <a href="/" class="active">홈</a>
-      <a href="/drafts">초안 관리</a>
-      <a href="#" class="disabled" title="준비중">키워드 뱅크</a>
-      <a href="#" class="disabled" title="준비중">발행 캘린더</a>
-      <a href="#" id="logoutLink">로그아웃</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="summary-grid">
-      <div class="summary-card">
-        <div class="summary-label">이번 달 발행</div>
-        <div class="summary-value" id="sumThisMonth">-</div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">📝</div>
+        <div>
+          <div class="brand-title">블로그 관리 시스템</div>
+          <div class="brand-sub">NAVER BLOG · OPS</div>
+        </div>
       </div>
-      <div class="summary-card">
-        <div class="summary-label">검수 대기</div>
-        <div class="summary-value" id="sumPending">-</div>
-      </div>
-      <div class="summary-card" id="sumTodayCard">
-        <div class="summary-label">오늘 발행</div>
-        <div class="summary-value" id="sumToday">-</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">전체 생성 초안</div>
-        <div class="summary-value" id="sumTotal">-</div>
-      </div>
-    </section>
 
-    <section id="warningBanner" class="warning-banner hidden">
-      ⚠️ 오늘 발행 개수가 3개를 넘었어요. 네이버 어뷰징 탐지를 피하려면 하루 1~3개가 안전합니다.
-    </section>
+      <div class="sidebar-section-label">메뉴</div>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item active"><span class="nav-emoji">🏠</span> 대시보드</a>
+        <a href="/drafts" class="nav-item"><span class="nav-emoji">📝</span> 초안 관리</a>
+        <a href="#" class="nav-item disabled"><span class="nav-emoji">📋</span> 키워드 뱅크 <span class="soon-badge">준비중</span></a>
+        <a href="#" class="nav-item disabled"><span class="nav-emoji">📅</span> 발행 캘린더 <span class="soon-badge">준비중</span></a>
+      </nav>
 
-    <section class="card">
-      <h2>최근 활동</h2>
-      <div id="recentList"><p class="empty">불러오는 중...</p></div>
-      <a href="/drafts" class="link-btn">초안 관리로 이동 →</a>
-    </section>
+      <div class="sidebar-footer">
+        <div class="account-badge">관리자</div>
+        <a href="#" id="logoutLink" class="logout-link">로그아웃 →</a>
+      </div>
+    </aside>
 
-    <section class="card">
-      <h2>준비 중인 기능</h2>
-      <ul class="roadmap-list">
-        <li>📋 키워드 뱅크 — 키워드/주제를 칸반보드로 관리</li>
-        <li>📅 발행 캘린더 — 발행 예정일 스케줄링</li>
-        <li>📊 성과 기록 — 발행 후 조회수·체류시간 수동 기록</li>
-      </ul>
-    </section>
-  </main>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>대시보드</h1>
+          <p class="page-sub">네이버 블로그 콘텐츠 운영 현황을 한눈에 확인하세요.</p>
+        </div>
+      </div>
+
+      <section class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-icon">📅</div>
+          <div class="summary-label">이번 달 발행</div>
+          <div class="summary-value" id="sumThisMonth">-</div>
+          <div class="summary-foot">누적 발행 건수</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon">🔍</div>
+          <div class="summary-label">검수 대기</div>
+          <div class="summary-value" id="sumPending">-</div>
+          <div class="summary-foot">확인이 필요해요</div>
+        </div>
+        <div class="summary-card" id="sumTodayCard">
+          <div class="summary-icon">☀️</div>
+          <div class="summary-label">오늘 발행</div>
+          <div class="summary-value" id="sumToday">-</div>
+          <div class="summary-foot">하루 권장 1~3개</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon">🗂️</div>
+          <div class="summary-label">전체 생성 초안</div>
+          <div class="summary-value" id="sumTotal">-</div>
+          <div class="summary-foot">누적 생성 수</div>
+        </div>
+      </section>
+
+      <section class="panel-grid">
+        <div class="card">
+          <h2>📋 최근 활동</h2>
+          <p class="card-sub">최근 생성·검수·발행 내역이에요.</p>
+          <div id="recentList"><p class="empty">불러오는 중...</p></div>
+          <a href="/drafts" class="link-btn">초안 관리로 이동 →</a>
+        </div>
+
+        <div class="card">
+          <h2>🚦 오늘 발행 신호등</h2>
+          <p class="card-sub">네이버는 하루 1~3개 발행이 안전해요.</p>
+          <div class="signal-widget">
+            <div class="signal-track">
+              <div class="signal-marker" id="signalMarker" style="left: 0%;"></div>
+            </div>
+            <div class="signal-labels">
+              <span>0</span><span>3</span><span>6+</span>
+            </div>
+            <div class="signal-status safe" id="signalStatus">
+              <span class="dot"></span> <span id="signalText">오늘 아직 발행 안 함 — 안전</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🧭 준비 중인 기능</h2>
+        <ul class="roadmap-list">
+          <li>📋 키워드 뱅크 — 키워드·주제를 칸반보드로 관리 <span class="soon">다음 단계</span></li>
+          <li>📅 발행 캘린더 — 발행 예정일 스케줄링 <span class="soon">다음 단계</span></li>
+          <li>📊 성과 기록 — 발행 후 조회수·체류시간 수동 기록 <span class="soon">다음 단계</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
 
   <script src="/dashboard.js"></script>
 </body>

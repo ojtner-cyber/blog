@@ -3,21 +3,32 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>로그인 - 네이버 블로그 초안 생성기</title>
+<title>로그인 · 블로그 운영 대시보드</title>
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header>
-    <h1>🔒 로그인</h1>
-    <p class="sub">비밀번호를 입력하세요.</p>
-  </header>
-  <main>
-    <section class="card" style="max-width:360px; margin:0 auto;">
+  <div class="login-shell">
+    <div class="login-brand-panel">
+      <div class="login-eyebrow">NAVER BLOG · OPS SYSTEM</div>
+      <h1>블로그 운영<br />대시보드</h1>
+      <p class="desc">키워드 발굴부터 초안 생성, 검수, 발행까지 — 네이버 블로그 콘텐츠 운영을 한 곳에서 관리하세요.</p>
+      <div class="login-feature-list">
+        <div class="feat"><span class="dot"></span> AI 초안 자동 생성</div>
+        <div class="feat"><span class="dot"></span> 발행 안전 신호등</div>
+        <div class="feat"><span class="dot"></span> 검수·발행 이력 관리</div>
+      </div>
+    </div>
+
+    <div class="login-form-panel">
+      <div class="form-icon">🔒</div>
+      <h2>로그인</h2>
+      <p class="sub">비밀번호를 입력하고 계속하세요.</p>
       <input type="password" id="pwInput" placeholder="비밀번호" />
-      <button id="loginBtn" style="width:100%;">로그인</button>
-      <p id="loginError" class="hint" style="color:#e05555;"></p>
-    </section>
-  </main>
+      <button id="loginBtn">로그인 →</button>
+      <p id="loginError"></p>
+    </div>
+  </div>
+
   <script>
     const btn = document.getElementById("loginBtn");
     const pwInput = document.getElementById("pwInput");

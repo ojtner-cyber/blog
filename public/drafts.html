@@ -3,67 +3,83 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>네이버 블로그 초안 생성기</title>
+<title>초안 관리 · 블로그 운영 대시보드</title>
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header>
-    <h1>📝 초안 관리</h1>
-    <p class="sub">키워드를 넣으면 AI가 초안을 만들고, 여기서 바로 검수·수정할 수 있어요.</p>
-    <nav class="topnav">
-      <a href="/">홈</a>
-      <a href="/drafts" class="active">초안 관리</a>
-      <a href="#" class="disabled" title="준비중">키워드 뱅크</a>
-      <a href="#" class="disabled" title="준비중">발행 캘린더</a>
-      <a href="#" id="logoutLink">로그아웃</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- API 키 설정 -->
-    <section class="card" id="keySection">
-      <h2>1. API 키 설정</h2>
-      <div id="keyStatus" class="key-status">확인 중...</div>
-      <div class="row">
-        <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." />
-        <button id="saveKeyBtn">저장</button>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">📝</div>
+        <div>
+          <div class="brand-title">블로그 관리 시스템</div>
+          <div class="brand-sub">NAVER BLOG · OPS</div>
+        </div>
       </div>
-      <p class="hint">키는 이 컴퓨터의 <code>.env</code> 파일에만 저장되고, 화면에는 다시 표시되지 않아요.</p>
-    </section>
 
-    <!-- 초안 생성 -->
-    <section class="card">
-      <h2>2. 키워드 입력</h2>
-      <textarea id="keywordsInput" rows="5" placeholder="한 줄에 키워드 하나씩 입력하세요
+      <div class="sidebar-section-label">메뉴</div>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item"><span class="nav-emoji">🏠</span> 대시보드</a>
+        <a href="/drafts" class="nav-item active"><span class="nav-emoji">📝</span> 초안 관리</a>
+        <a href="#" class="nav-item disabled"><span class="nav-emoji">📋</span> 키워드 뱅크 <span class="soon-badge">준비중</span></a>
+        <a href="#" class="nav-item disabled"><span class="nav-emoji">📅</span> 발행 캘린더 <span class="soon-badge">준비중</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="account-badge">관리자</div>
+        <a href="#" id="logoutLink" class="logout-link">로그아웃 →</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>초안 관리</h1>
+          <p class="page-sub">키워드를 넣으면 AI가 초안을 만들고, 여기서 바로 검수·수정할 수 있어요.</p>
+        </div>
+      </div>
+
+      <section class="card" id="keySection">
+        <h2>🔑 API 키 설정</h2>
+        <div id="keyStatus" class="key-status">확인 중...</div>
+        <div class="row">
+          <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." />
+          <button id="saveKeyBtn">저장</button>
+        </div>
+        <p class="hint">키는 이 서버에만 저장되고, 화면에는 다시 표시되지 않아요.</p>
+      </section>
+
+      <section class="card">
+        <h2>✍️ 키워드 입력</h2>
+        <textarea id="keywordsInput" rows="5" placeholder="한 줄에 키워드 하나씩 입력하세요
 예)
 신생아 카시트 선택 방법
 유모차 모듈러 시스템 장단점"></textarea>
-      <input type="text" id="contextInput" placeholder="공통 관점 (선택) — 예: 유아용품 유통업체 매니저 관점" />
-      <button id="generateBtn">초안 생성하기</button>
-      <div id="generateStatus" class="status"></div>
-    </section>
+        <input type="text" id="contextInput" placeholder="공통 관점 (선택) — 예: 유아용품 유통업체 매니저 관점" />
+        <button id="generateBtn">초안 생성하기</button>
+        <div id="generateStatus" class="status"></div>
+      </section>
 
-    <!-- 결과 목록 -->
-    <section class="card">
-      <h2>3. 생성된 초안</h2>
-      <div id="draftList" class="draft-list"><p class="empty">아직 생성된 초안이 없어요.</p></div>
-    </section>
-  </main>
+      <section class="card">
+        <h2>📄 생성된 초안</h2>
+        <div id="draftList" class="draft-list"><p class="empty">아직 생성된 초안이 없어요.</p></div>
+      </section>
+    </main>
+  </div>
 
-  <!-- 초안 상세/편집 모달 -->
   <div id="modalOverlay" class="modal-overlay hidden">
     <div class="modal">
       <div class="modal-header">
         <h3 id="modalTitle"></h3>
-        <button id="closeModalBtn">닫기</button>
+        <button id="closeModalBtn" class="secondary">닫기</button>
       </div>
       <textarea id="modalContent" rows="20"></textarea>
       <div class="modal-footer">
         <label><input type="checkbox" id="modalReviewed" /> 검수 완료 (경험담 반영함)</label>
         <div class="modal-actions">
           <button id="modalSaveBtn">저장</button>
-          <button id="modalPublishBtn">발행완료 표시</button>
-          <button id="modalDownloadBtn">다운로드</button>
+          <button id="modalPublishBtn" class="secondary">발행완료 표시</button>
+          <button id="modalDownloadBtn" class="secondary">다운로드</button>
           <button id="modalDeleteBtn" class="danger">삭제</button>
         </div>
       </div>
