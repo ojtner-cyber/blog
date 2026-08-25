@@ -200,5 +200,59 @@ document.getElementById("logoutLink").addEventListener("click", async (e) => {
   window.location.href = "/login";
 });
 
+// ---------- 참고 블로그 스타일 ----------
+const referenceUrlInput = document.getElementById("referenceUrlInput");
+const analyzeStyleBtn = document.getElementById("analyzeStyleBtn");
+const referenceStyleBox = document.getElementById("referenceStyleBox");
+
+function renderStyleBox(data) {
+  if (data && data.referenceStyle) {
+    referenceStyleBox.innerHTML = `
+      <div class="style-summary">
+        <strong>현재 참고 중:</strong> ${escapeHtml(data.referenceUrl)}<br/>
+        ${escapeHtml(data.referenceStyle)}
+      </div>
+      <button class="secondary" id="clearStyleBtn" style="margin-top:8px;">참고 스타일 해제</button>
+    `;
+    document.getElementById("clearStyleBtn").addEventListener("click", async () => {
+      await fetch("/api/reference-style", { method: "DELETE" });
+      referenceUrlInput.value = "";
+      renderStyleBox(null);
+    });
+  } else {
+    referenceStyleBox.innerHTML = "";
+  }
+}
+
+async function loadReferenceStyle() {
+  const res = await fetch("/api/reference-style");
+  const data = await res.json();
+  renderStyleBox(data.referenceStyle ? data : null);
+}
+
+analyzeStyleBtn.addEventListener("click", async () => {
+  const url = referenceUrlInput.value.trim();
+  if (!url) return;
+  analyzeStyleBtn.disabled = true;
+  analyzeStyleBtn.textContent = "분석 중...";
+  try {
+    const res = await fetch("/api/reference-style", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || "분석 실패");
+    } else {
+      renderStyleBox(data);
+    }
+  } finally {
+    analyzeStyleBtn.disabled = false;
+    analyzeStyleBtn.textContent = "스타일 분석";
+  }
+});
+
 refreshStatus();
 loadDrafts();
+loadReferenceStyle();

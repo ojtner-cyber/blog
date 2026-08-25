@@ -492,3 +492,111 @@ button:disabled { background: #d7d8dd; cursor: not-allowed; }
   .sidebar-footer { margin-top: 0; border-top: none; padding-left: 10px; }
   .main-content { padding: 20px; }
 }
+
+/* ---------- 키워드 뱅크 (칸반보드) ---------- */
+.kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+@media (max-width: 1000px) {
+  .kanban-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .kanban-grid { grid-template-columns: 1fr; }
+}
+.kanban-col {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+}
+.kanban-col-header {
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+}
+.kanban-count {
+  margin-left: auto;
+  background: var(--bg-main);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.kanban-cards { display: flex; flex-direction: column; gap: 8px; }
+.kanban-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  background: #fdfdfe;
+}
+.kanban-card-title { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
+.kanban-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.kanban-tag {
+  font-size: 11px;
+  background: var(--bg-main);
+  color: var(--text-secondary);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.kanban-tag.priority { background: var(--info-soft); color: #3a54c9; }
+.kanban-tag.schedule { background: var(--warn-soft); color: #a86a00; }
+.kanban-card-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kanban-action { padding: 6px 10px; font-size: 12.5px; }
+
+/* ---------- 발행 캘린더 ---------- */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.calendar-weekday {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  padding-bottom: 8px;
+}
+.calendar-weekday.sun { color: #e5484d; }
+.calendar-weekday.sat { color: #4f7cff; }
+.calendar-cell {
+  min-height: 90px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  background: #fdfdfe;
+}
+.calendar-cell.empty { border: none; background: transparent; }
+.calendar-cell.over-limit { border-color: var(--danger); background: var(--danger-soft); }
+.calendar-date { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+.calendar-items { display: flex; flex-direction: column; gap: 3px; }
+.cal-item {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-item.published { background: var(--accent-soft); color: var(--accent-soft-text); }
+.cal-item.planned { background: var(--warn-soft); color: #a86a00; }
+
+/* ---------- 참고 블로그 스타일 카드 ---------- */
+.style-summary {
+  background: var(--bg-main);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-top: 10px;
+}

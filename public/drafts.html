@@ -21,8 +21,8 @@
       <nav class="sidebar-nav">
         <a href="/" class="nav-item"><span class="nav-emoji">🏠</span> 대시보드</a>
         <a href="/drafts" class="nav-item active"><span class="nav-emoji">📝</span> 초안 관리</a>
-        <a href="#" class="nav-item disabled"><span class="nav-emoji">📋</span> 키워드 뱅크 <span class="soon-badge">준비중</span></a>
-        <a href="#" class="nav-item disabled"><span class="nav-emoji">📅</span> 발행 캘린더 <span class="soon-badge">준비중</span></a>
+        <a href="/keywords" class="nav-item"><span class="nav-emoji">📋</span> 키워드 뱅크</a>
+        <a href="/calendar" class="nav-item"><span class="nav-emoji">📅</span> 발행 캘린더</a>
       </nav>
 
       <div class="sidebar-footer">
@@ -47,6 +47,16 @@
           <button id="saveKeyBtn">저장</button>
         </div>
         <p class="hint">키는 이 서버에만 저장되고, 화면에는 다시 표시되지 않아요.</p>
+      </section>
+
+      <section class="card">
+        <h2>🎨 참고 블로그 스타일</h2>
+        <p class="card-sub">마음에 드는 블로그 글 주소를 넣으면, 그 문체(말투·구성)를 참고해서 앞으로의 초안에 자동 반영해요. 원문 내용을 베끼지 않고 스타일만 학습합니다.</p>
+        <div class="row">
+          <input type="text" id="referenceUrlInput" placeholder="https://blog.naver.com/... (참고하고 싶은 글 주소)" />
+          <button id="analyzeStyleBtn">스타일 분석</button>
+        </div>
+        <div id="referenceStyleBox"></div>
       </section>
 
       <section class="card">

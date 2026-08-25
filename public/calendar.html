@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>발행 캘린더 · 블로그 운영 대시보드</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">📝</div>
+        <div>
+          <div class="brand-title">블로그 관리 시스템</div>
+          <div class="brand-sub">NAVER BLOG · OPS</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">메뉴</div>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item"><span class="nav-emoji">🏠</span> 대시보드</a>
+        <a href="/drafts" class="nav-item"><span class="nav-emoji">📝</span> 초안 관리</a>
+        <a href="/keywords" class="nav-item"><span class="nav-emoji">📋</span> 키워드 뱅크</a>
+        <a href="/calendar" class="nav-item active"><span class="nav-emoji">📅</span> 발행 캘린더</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="account-badge">관리자</div>
+        <a href="#" id="logoutLink" class="logout-link">로그아웃 →</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>발행 캘린더</h1>
+          <p class="page-sub">예정된 발행일과 실제 발행 이력을 한눈에 확인하세요.</p>
+        </div>
+        <div class="row" style="width:auto;">
+          <button id="prevMonthBtn" class="secondary">← 이전 달</button>
+          <span id="monthLabel" style="align-self:center; font-weight:700; font-size:16px; padding:0 6px;"></span>
+          <button id="nextMonthBtn" class="secondary">다음 달 →</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>📅 날짜 미지정 (백로그)</h2>
+        <p class="card-sub">아직 발행 예정일이 정해지지 않은 키워드예요. 키워드 뱅크에서 날짜를 지정할 수 있어요.</p>
+        <div id="backlogList" class="draft-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/calendar.js"></script>
+</body>
+</html>
